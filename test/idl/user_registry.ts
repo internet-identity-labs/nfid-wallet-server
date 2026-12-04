@@ -26,6 +26,7 @@ export interface AddressBookUserAddress {
 }
 export interface Conf { 'im_canister' : [] | [string] }
 export interface ICRC1 { 'state' : ICRC1State, 'ledger' : string, 'network' : number }
+export interface ICRC7Collection { 'canister_id' : string, 'state' : ICRC1State }
 export type ICRC1State = { 'Inactive' : null } |
     { 'Active' : null };
 export type Result = { 'Ok' : null } |
@@ -37,6 +38,15 @@ export interface VaultCanister {
     'name' : string,
     'created_at' : bigint,
 }
+export interface Favorites {
+    'tokens' : Array<string>,
+    'contacts' : Array<string>,
+}
+export type FavoritesError = { 'EmptyId' : null } |
+    { 'IdTooLong' : null } |
+    { 'MaxFavoritesReached' : null };
+export type FavoritesResult = { 'Ok' : Favorites } |
+    { 'Err' : FavoritesError };
 export interface _SERVICE {
     'add_vault_canister' : ActorMethod<[string, string, string], undefined>,
     'get_all_vault_canisters' : ActorMethod<[], Array<VaultCanister>>,
@@ -49,5 +59,11 @@ export interface _SERVICE {
     'get_canisters_by_root' : ActorMethod<[string], Array<ICRC1>>,
     'remove_icrc1_canister' : ActorMethod<[string], undefined>,
     'store_icrc1_canister' : ActorMethod<[string, ICRC1State, [] | [number]], undefined>,
+    'get_icrc7_collections_by_root' : ActorMethod<[string], Array<ICRC7Collection>>,
+    'remove_icrc7_collection' : ActorMethod<[string], undefined>,
+    'store_icrc7_collection' : ActorMethod<[string, ICRC1State], undefined>,
+    'favorites_get' : ActorMethod<[], Favorites>,
+    'favorites_set_token' : ActorMethod<[string, boolean], FavoritesResult>,
+    'favorites_set_contact' : ActorMethod<[string, boolean], FavoritesResult>,
 }
 export declare const idlFactory: IDL.InterfaceFactory;
